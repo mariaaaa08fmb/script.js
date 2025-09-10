@@ -6,81 +6,112 @@
     <title>Document</title>
 </head>
 <body>
-    <canvas id="meuCanvas" width="400" height="300" style="border:5px solid black">
-     
-    <script>
+ <canvas id="meuCanvas" width="400" height="300" style="border:5px solid black"></canvas>
+ 
+ <script>
         const canvas = document.getElementById('meuCanvas')
         const ctx = canvas.getContext('2d')
 
-        // variáveis
-        // bolinha
+        //variaveis
+        //bolinhas
         let x = canvas.width / 2 //começa no meio da tela
-        let y = canvas.height - 30 //começa perto da parede de baixo
+        let y = canvas.height - 30 //começa perto da parte de baixo
         let dx = 3 //velocidade horizontal
-        let dy = 10 //velocidade vertical
+        let dy = -3 //velocidade vertical
         const raio = 10 //raio da bolinha
 
-        // raquete
+        //raquete
         const raqueteAltura = 10 //altura da raquete
         const raqueteLargura = 75 //largura da raquete
-        let raqueteX = (canvas.width - raqueteLargura) / 2 
-        // posição x da rquete (horizontal)
+        let raqueteX = (canvas.width - raqueteLargura) / 2 //posição x da raquete (horizontal)
 
-        // controle
-        let teclaDireita = false //vira true quando aperta
-        let teclaEsquerda = false //vira true quando aperta
+        //controle
+        let teclaDireita = false //vira true qd aperta
+        let teclaEsquerda = false //vira true qd aperta
 
-        //Eventos do teclado
-        //ativa quando o usuário...
+        //eventos do teclado
         document.addEventListener("keydown", function(e){
-            if (e.key === "ArrowRight"){
+            if (e.key === "ArrowRight" || e.key === "Right") { // aceita os dois
                 teclaDireita = true
-            } else if (e.key === "ArrowLeft"){
+            } else if (e.key === "ArrowLeft" || e.key === "Left") { // aceita os dois
                 teclaEsquerda = true
             }
         })
-        //Quando solta a tecla ele para
-        document.getElementById("keyup", function(e){
-            if (e.key === "ArrowRight"){
+        //quando soltar a tecla ele para
+        document.addEventListener("keyup", function(e){
+             if (e.key === "ArrowRight" || e.key === "Right") {
                 teclaDireita = false
-            } else if (e.key === "ArrowLeft"){
+            } else if (e.key === "ArrowLeft" || e.key === "Left") {
                 teclaEsquerda = false
             }
         })
 
-        // Desenhos
-        //Bolinha
-        function desenharBola() {
-            ctx.beginPath() //iniciando um novo desenho
-            ctx.arc(x, y, raio, 0, Math.PI * 2) //definido tamanho e posição da bolinha
-            ctx.fillStyle = "red" //definindo a cor
+        //desenhos
+        //bolinha
+        function desenharBola(){
+            ctx.beginPath() //iniciando
+            ctx.arc(x,y,raio,0,Math.PI*2) //tamanho 
+            ctx.fillStyle = "purple" //definindo a cor
             ctx.fill() //pintando
             ctx.closePath() //terminando o desenho
         }
 
         //raquete
-        function desenharRaquete(){
+        function desenharRaquete (){
             ctx.beginPath()
             ctx.rect(raqueteX, canvas.height - raqueteAltura - 5, raqueteLargura, raqueteAltura)
-            ctx.fillStyle = "blue"
+            ctx.fillStyle = "black"
             ctx.fill()
-            ctx.closePath
+            ctx.closePath()
         }
 
-        //Animação
+        //animação
         function desenhar(){
-            //Parte1: Limpar o Canvas
-            ctx.clearRect(0,0, canvas.width, cavas.height)
+            //parte 1: Limpar o canvas
+            ctx.clearRect(0,0, canvas.width, canvas.height)
 
-            //Parte2: desenhar elementos
+            //parte 2: desenhar os elementos
             desenharBola()
             desenharRaquete()
 
-            //Parte3
+            //parte 3: Atualizo a posição da bolinha usando a velocidade
+            x += dx
+            y += dy
+
+            //parte 4: verificar colisões horizontais
+            if (x + dx > canvas.width - raio || x + dx < raio) {
+                dx = -dx
+            } 
+
+            //parte 5: verificar colisões verticais
+            if (y + dy < raio){
+                dy = -dy
+            } 
+            //parte 6:verificar colisão com a parte de baixo (raquete e fundo)
+            else if (y + dy > canvas.height - raio) {
+                //se a bolinha estiver dentro da área da raquete, vai rebater
+                if (x > raqueteX && x < raqueteX + raqueteLargura) {
+                    dy = -dy
+                } else{
+                    alert("Game Over!")
+                    document.location.reload() //reinicia o jogo
+                    return
+                }
+            }
+
+            //parte 7: movimentar a raquete com as setas 
+            //verificar limite da tela
+            if (teclaDireita && raqueteX < canvas.width - raqueteLargura) {
+                raqueteX += 7
+            } else if (teclaEsquerda && raqueteX > 0) {
+                raqueteX -= 7
+            }
+
+            //parte 8: rodar no navegador
+            requestAnimationFrame(desenhar)
         }
-
-
-
-    </script>
+        //inicia a animação
+        desenhar()
+ </script>
 </body>
 </html>
