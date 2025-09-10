@@ -1,0 +1,90 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Canvas</title>
+</head>
+<body>
+     <canvas id="meuCanvas" width="500" height="400"
+    style="border: 5px solid black;"></canvas>
+
+     <script>
+        //pegando o canvas
+        const canvas = document.getElementById("meuCanvas")
+        const ctx = canvas.getContext("2d")
+
+        //Quadrado 
+        ctx.fillStyle = "purple"
+        ctx.fillRect(50,50,50,50)
+
+        //Círculo vermelho
+        ctx.beginPath()
+        ctx.arc(200,100,30,0,2*Math.PI)
+        ctx.fillStyle = "orange"
+        ctx.fill()
+
+        //Apagar parte do quadrado
+        ctx.clearRect(60,80,30,30)
+
+        //Carinha feliz
+        ctx.beginPath()
+        ctx.arc(350,100,50,0,2*Math.PI)
+        ctx.fillStyle = "yellow"
+        ctx.fill()
+        ctx.strokeStyle = "black"
+        ctx.lineWidth = 3
+        ctx.stroke()
+
+        //Olhos
+        ctx.beginPath()
+        ctx.arc(330,85,5,0,2*Math.PI) 
+        ctx.arc(370,85,5,0,2*Math.PI)
+        ctx.fillStyle = "black"
+        ctx.fill()
+
+        //Boca 
+        ctx.beginPath()
+        ctx.arc(350,105,25,0,Math.PI)
+        ctx.stroke()
+
+        //Casa 
+        ctx.fillStyle = "lightpink"
+        ctx.fillRect(80,200,100,100)
+
+        //Telhado 
+        ctx.beginPath()
+        ctx.moveTo(80,200)
+        ctx.lineTo(130,150)
+        ctx.lineTo(180,200)
+        ctx.closePath()
+        ctx.fillStyle = "brown"
+        ctx.fill()
+
+        //Porta
+        ctx.fillStyle = "darkred"
+        ctx.fillRect(115,250,30,50)
+
+        //Bandeira 
+        ctx.fillStyle = "green"
+        ctx.fillRect(250,200,150,100)
+
+        //Losango amarelo
+        ctx.beginPath()
+        ctx.moveTo(325,205) 
+        ctx.lineTo(395,250)
+        ctx.lineTo(325,295)
+        ctx.lineTo(255,250)
+        ctx.closePath()
+        ctx.fillStyle = "yellow"
+        ctx.fill()
+
+        //Círculo 
+        ctx.beginPath()
+        ctx.arc(325,250,30,0,2*Math.PI)
+        ctx.fillStyle = "blue"
+        ctx.fill()
+
+     </script>
+</body>
+</html>
